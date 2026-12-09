@@ -2,7 +2,7 @@
 
 # 🫧 Clustering Algorithms & Embeddings
 
-**Classic clustering algorithms, time-series anomaly detection and clustering, and clustering of text and images with deep-learning embeddings, plus audio feature extraction**
+**Classic clustering algorithms, time-series anomaly detection and clustering, clustering of text and images with deep-learning embeddings, dimensionality reduction, and audio feature extraction**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
@@ -23,6 +23,7 @@
 | [**time-series**](time-series) | Anomaly detection, clustering with DTW | Six anomaly-detection methods compared; four distance measures for clustering |
 | [**embeddings**](embeddings) | Document clustering, image clustering | Sentence-Transformers for news articles, Meta's **ImageBind** for images |
 | [**audio-features**](audio-features) | Audio feature extraction | MFCC, chroma, mel spectrogram, CQT and beat tracking with librosa |
+| [**dimensionality-reduction**](dimensionality-reduction) | 10 techniques on images and tabular data, plus Databricks | PCA variants, Kernel PCA, Factor Analysis, MDS, Isomap, LLE, t-SNE, UMAP and an autoencoder |
 
 ---
 
@@ -82,6 +83,37 @@ Folder: [`embeddings`](embeddings)
 Folder: [`audio-features`](audio-features) · [Open in Colab](https://colab.research.google.com/drive/1TfqYgNhH2Qtx_LD6gqoZiNIc6CIfi6nx?usp=sharing)
 
 [Audio feature extraction](<audio-features/i)_Audio_Feature_Extraction_Librosa.ipynb>) with **librosa** on a NASA Kepler star sonification: waveform, STFT and mel spectrograms, MFCCs, chroma features, the constant-Q transform and beat tracking (16 charts). These are the features typically used as input for clustering or classifying audio.
+
+## 📉 Dimensionality reduction
+
+Folder: [`dimensionality-reduction`](dimensionality-reduction)
+
+Reduces high-dimensional data to 2D with **10 techniques** and compares the resulting embeddings, which is also how the clusters above are visualized.
+
+| Notebook | Data | Techniques | Link |
+|---|---|---|---|
+| [Image dataset](dimensionality-reduction/Dimensionality_Reduction_Image_Dataset.ipynb) | MNIST handwritten digits | Randomized and incremental PCA, Kernel PCA, Factor Analysis, MDS, Isomap, LLE, t-SNE, UMAP, autoencoder | [Colab](https://colab.research.google.com/drive/1sMWc3gm-R1w5v5KvyXJ4LWdrbzhQ0Tjj?usp=sharing) |
+| [Tabular dataset](dimensionality-reduction/Dimensionality_Reduction_Tabular_Dataset.ipynb) | Iris | PCA variants, Kernel PCA, MDS, Isomap, t-SNE, UMAP, autoencoder | [Colab](https://colab.research.google.com/drive/1OC4biGAEOu8C-m0v2o-ehIgOxzn7Okq-?usp=sharing) |
+| [Databricks](dimensionality-reduction/Dimensionality_Reduction_Using_DataBricks.ipynb) | Iris | PCA on the Databricks platform | [Databricks](https://databricks-prod-cloudfront.cloud.databricks.com/public/4027ec902e239c93eaaa8714f173bcfc/501331277309159/1548989626704335/8250881925549742/latest.html) |
+
+> The image and tabular notebooks use interactive **Plotly** charts, which GitHub doesn't display. Open them in Colab to see the plots.
+
+### Choosing a technique: quick reference
+
+A general guide to how these techniques compare, based on how each method works (not measured in these notebooks):
+
+| Technique | Speed | Keeps global structure | Keeps local structure | Best for |
+|---|---|---|---|---|
+| Randomized PCA | Fast | ✅ Strong | ➖ Weak | Large tabular data, quick variance-based reduction |
+| Incremental PCA | Fast | ✅ Strong | ➖ Weak | Data too large to fit in memory |
+| Factor Analysis | Fast | ✅ Strong | ➖ Weak | Finding latent factors in tabular data |
+| Kernel PCA | Moderate | 🟡 Good | 🟡 Good | Non-linear patterns in medium-sized data |
+| MDS | Slow | ✅ Strong | ➖ Weak | Small data where distances matter |
+| Isomap | Moderate | ✅ Strong | 🟡 Moderate | Data lying on a curved surface (manifold) |
+| LLE | Slow | ➖ Weak | ✅ Strong | Small data with local non-linear structure |
+| t-SNE | Slow | ➖ Weak | ✅ Strong | Visualizing clusters |
+| UMAP | Fast | 🟡 Good | ✅ Strong | Visualizing large datasets |
+| Autoencoder | Moderate | ✅ Strong | ✅ Strong | Non-linear feature learning and reconstruction |
 
 ---
 
